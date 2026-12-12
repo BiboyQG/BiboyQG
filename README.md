@@ -1,45 +1,81 @@
-<h1 align="center"><img src="assets/hi.gif" height="26" alt="wave"/> Hi, I'm Banghao Chi!</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BiboyQG/BiboyQG/output/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/BiboyQG/BiboyQG/output/hero-light.svg">
+    <img alt="Banghao Chi — chi router and multi-turn RL rally" src="https://raw.githubusercontent.com/BiboyQG/BiboyQG/output/hero-light.svg" width="100%">
+  </picture>
+</p>
 
-My last name is **`Chi`**, which is exactly the same as the name of one of the Backend frameworks in Go ;)
+<p align="center">
+  <a href="https://banghaochi.com/"><b>Website</b></a> ·
+  <a href="https://banghaochi.com/blog/"><b>Blog</b></a> ·
+  <a href="https://scholar.google.com/citations?user=QIAAPx4AAAAJ&hl=en"><b>Google Scholar</b></a> ·
+  <a href="https://www.linkedin.com/in/banghao-chi/"><b>LinkedIn</b></a> ·
+  <a href="mailto:banghao2@illinois.edu"><b>Email</b></a>
+</p>
 
-- 🏫 I'm currently an M.S. Computer Science student at the [University of Illinois at Urbana-Champaign](https://illinois.edu/).
-- 👨‍🎓 I completed my Bachelor's degree in Mathematics at UIUC. Before that, I studied CS at [Xi'an Jiaotong-Liverpool University](https://www.xjtlu.edu.cn/en).
-- 💼 I was an intern at **[National Center for Supercomputing Applications](https://www.ncsa.illinois.edu/)** and **[Supercomputing System AI Lab](https://supercomputing-system-ai-lab.github.io/)**.
-- 👨‍💻 I have experience with Python, C++, Java, and JavaScript. Currently, I prefer writing **Python** and **Go**.
-- 🆕 I'm doing research focusing on **LLM4Code** and **ML System**.
-- 🌍 I like traveling (enjoy walking on the street) and playing 🏓 table tennis.
+Hi, I'm **Banghao Chi** — an M.S. CS student at the [UIUC Siebel School of Computing and Data Science](https://siebelschool.illinois.edu/) advised by [Prof. Minjia Zhang](https://minjiazhang.github.io/), researching **LLM Inference Optimization**, **ML Systems**, and **Agentic RL**. Previously, I earned my B.S. in Mathematics at UIUC (after studying CS at [XJTLU](https://www.xjtlu.edu.cn/en)) and worked on LLM systems at [NCSA](https://www.ncsa.illinois.edu/) and the [Supercomputing System AI Lab](https://supercomputing-system-ai-lab.github.io/).
 
-If you're interested, please checkout my personal [✏️ blog](https://banghao.live) where I share my ordinary yet joyful life. You can also find more about me on these sources: [My Website](https://biboyqg.github.io/) and [LinkedIn](https://www.linkedin.com/in/banghao-chi-550737276/).
+<table>
+  <tr>
+    <th width="50%" align="left"><code>/research</code> · ML Systems &amp; Agentic RL</th>
+    <th width="50%" align="left"><code>/open-source</code> · Tools &amp; Infrastructure</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <ul>
+        <li>
+          <a href="https://spreadsheet-rl.github.io/"><b>Spreadsheet-RL</b></a> <i>(arXiv '26, Co-1st)</i><br>
+          Multi-turn tool-use RL (<code>Spreadsheet Gym</code> + GRPO) for realistic Excel agents ·
+          <a href="https://arxiv.org/abs/2605.22642">Paper</a> ·
+          <a href="https://github.com/Spreadsheet-RL/Spreadsheet-RL">Code</a> ·
+          <a href="https://huggingface.co/datasets/Spreadsheet-RL/Spreadsheet-RL">Data</a>
+        </li>
+        <li>
+          <a href="https://doi.org/10.1145/3698205.3729551"><b>LLMarking</b></a> <i>(ACM L@S '25, Co-1st)</i><br>
+          Adaptive LLM short-answer grading with dynamic key-point rubrics and vLLM serving ·
+          <a href="https://github.com/BiboyQG/LLMarking">Code</a>
+        </li>
+        <li>
+          <a href="https://github.com/BiboyQG/learn-verl"><b>learn-verl</b></a> &amp; <a href="https://github.com/BiboyQG/SPIN"><b>SPIN</b></a><br>
+          Source-grounded guide to <code>verl</code> RL internals &amp; hierarchical web knowledge extraction
+        </li>
+      </ul>
+    </td>
+    <td valign="top">
+      <ul>
+        <li>
+          <a href="https://github.com/BiboyQG/WeChat-MCP"><b>WeChat-MCP</b></a><br>
+          macOS MCP server letting Claude, Gemini, and Codex read and reply to WeChat workflows
+        </li>
+        <li>
+          <a href="https://github.com/BiboyQG/bob-cosyvoice"><b>bob-cosyvoice</b></a><br>
+          macOS Bob plugin backed by self-hosted CosyVoice for instant neural text-to-speech
+        </li>
+        <li>
+          <a href="https://github.com/BiboyQG/deltaai-charging-estimator"><b>deltaai-charging-estimator</b></a> &amp; <a href="https://github.com/BiboyQG/dotfiles"><b>dotfiles</b></a><br>
+          NCSA DeltaAI GPU Service-Unit calculator &amp; Lua/Neovim terminal setup
+        </li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-Feel free to contact me via <a href="mailto:banghao2@illinois.edu">Email</a>, [WeChat](id:banghao1023) or [WhatsApp](+12173286124).
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BiboyQG/BiboyQG/output/telemetry-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/BiboyQG/BiboyQG/output/telemetry-light.svg">
+    <img alt="chi-top coding telemetry and 53-week street-walk contribution map" src="https://raw.githubusercontent.com/BiboyQG/BiboyQG/output/telemetry-light.svg" width="100%">
+  </picture>
+</p>
 
-📊 **Development breakdown**
+<details>
+  <summary><code>$ chi --about --verbose</code> · Academic Route, Systems Stack &amp; Off-Duty</summary>
+  <br>
 
-<!--START_SECTION:waka-->
-
-```txt
-Python             301 hrs 53 mins       ████████▓░░░░░░░░░░░░░░░░   35.24 %
-Markdown           195 hrs 27 mins       █████▓░░░░░░░░░░░░░░░░░░░   22.81 %
-Other              146 hrs 39 mins       ████▒░░░░░░░░░░░░░░░░░░░░   17.12 %
-Text               38 hrs 20 mins        █░░░░░░░░░░░░░░░░░░░░░░░░   04.48 %
-JSON               35 hrs 50 mins        █░░░░░░░░░░░░░░░░░░░░░░░░   04.18 %
-TeX                25 hrs 2 mins         ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.92 %
-Bash               22 hrs 23 mins        ▓░░░░░░░░░░░░░░░░░░░░░░░░   02.61 %
-YAML               16 hrs 42 mins        ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.95 %
-C++                10 hrs 48 mins        ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.26 %
-Lua                9 hrs 34 mins         ▒░░░░░░░░░░░░░░░░░░░░░░░░   01.12 %
-```
-
-<!--END_SECTION:waka-->
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BiboyQG/BiboyQG/output/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/BiboyQG/BiboyQG/output/github-contribution-grid-snake.svg">
-  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/BiboyQG/BiboyQG/output/github-contribution-grid-snake.svg">
-</picture>
-
-<br>
-
-<p align="center"><img src="https://komarev.com/ghpvc/?username=biboyqg&label=Profile%20views&color=0e75b6&style=flat" alt="biboyqg" /> </p>
-
-</div>
+  - **Name &amp; Router Pun**: My surname **`Chi`** shares its name with Go's [`go-chi/chi`](https://github.com/go-chi/chi) router — fitting for someone who enjoys writing **Python** &amp; **Go** and building request/token routers for LLM serving.
+  - **Systems &amp; Research Stack**: `Python` · `Go` · `C++` · `PyTorch` · `vLLM` · `SGLang` · `verl` · `CUDA / ROCm` · `Slurm / HPC` · `Lua / Neovim`
+  - **Path**: `XJTLU (CS)` → `UIUC (B.S. Mathematics)` → `NCSA & Supercomputing System AI Lab` → `UIUC Siebel School (M.S. CS)`
+  - **Off-Duty**: Exploring new cities on foot (street walking) and playing table tennis rallies.
+  - **Direct Reach**: [banghao2@illinois.edu](mailto:banghao2@illinois.edu) · WeChat ID: `banghao1023`
+</details>

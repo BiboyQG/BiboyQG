@@ -1,0 +1,59 @@
+name: Update Profile SVGs
+
+on:
+  schedule:
+    # Daily at 06:17 UTC (00:17 CST / 01:17 CDT), off top-of-hour runner rush
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-output
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    name: Build & Publish Dark/Light SVGs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Render live dark/light SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+        run: |
+          python3 scripts/build_profile.py \
+            --github-user "${{ github.repository_owner }}" \
+            --out-dir dist
+
+      - name: Publish SVGs to orphan output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hero-dark.svg hero-light.svg telemetry-dark.svg telemetry-light.svg
+          git commit -m "Update profile telemetry SVGs"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output:output

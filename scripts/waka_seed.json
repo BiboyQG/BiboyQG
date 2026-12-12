@@ -1,0 +1,71 @@
+{
+  "data": {
+    "status": "ok",
+    "is_up_to_date": true,
+    "range": "all_time",
+    "total_seconds": 2553120.0,
+    "human_readable_total": "709 hrs 12 mins",
+    "languages": [
+      {
+        "name": "Python",
+        "total_seconds": 1086780.0,
+        "percent": 35.24,
+        "text": "301 hrs 53 mins"
+      },
+      {
+        "name": "Markdown",
+        "total_seconds": 703620.0,
+        "percent": 22.81,
+        "text": "195 hrs 27 mins"
+      },
+      {
+        "name": "Other",
+        "total_seconds": 527940.0,
+        "percent": 17.12,
+        "text": "146 hrs 39 mins"
+      },
+      {
+        "name": "Text",
+        "total_seconds": 138000.0,
+        "percent": 4.48,
+        "text": "38 hrs 20 mins"
+      },
+      {
+        "name": "JSON",
+        "total_seconds": 129000.0,
+        "percent": 4.18,
+        "text": "35 hrs 50 mins"
+      },
+      {
+        "name": "TeX",
+        "total_seconds": 90120.0,
+        "percent": 2.92,
+        "text": "25 hrs 2 mins"
+      },
+      {
+        "name": "Bash",
+        "total_seconds": 80580.0,
+        "percent": 2.61,
+        "text": "22 hrs 23 mins"
+      },
+      {
+        "name": "YAML",
+        "total_seconds": 60120.0,
+        "percent": 1.95,
+        "text": "16 hrs 42 mins"
+      },
+      {
+        "name": "C++",
+        "total_seconds": 38880.0,
+        "percent": 1.26,
+        "text": "10 hrs 48 mins"
+      },
+      {
+        "name": "Lua",
+        "total_seconds": 34440.0,
+        "percent": 1.12,
+        "text": "9 hrs 34 mins"
+      }
+    ]
+  }
+}
