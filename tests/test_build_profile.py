@@ -1,3 +1,5 @@
+import copy
+from datetime import date, timedelta
 import io
 import json
 from pathlib import Path
@@ -24,7 +26,6 @@ def _sample_github_page(
             {"name": "dotfiles", "stargazerCount": 18},
         ]
     user_obj: dict = {
-        "login": "BiboyQG",
         "repositories": {
             "totalCount": total_count,
             "pageInfo": {"hasNextPage": has_next, "endCursor": cursor},
@@ -32,17 +33,17 @@ def _sample_github_page(
         },
     }
     if include_calendar:
+        # Shaped like a real calendar: 53 Sunday-first weeks of real dates, ending
+        # on a Thursday so that the last week is partial.
+        first_sunday = date(2025, 12, 7)
+        last_day = date(2026, 12, 10)
         weeks = []
         for w in range(53):
             days = []
             for d in range(7):
-                month = ((w // 4) % 12) + 1
-                day_num = ((w * 7 + d) % 28) + 1
-                days.append({
-                    "contributionCount": (w + d) % 9,
-                    "date": f"2026-{month:02d}-{day_num:02d}",
-                    "weekday": d,
-                })
+                day = first_sunday + timedelta(days=w * 7 + d)
+                if day <= last_day:
+                    days.append({"contributionCount": (w + d) % 9, "date": day.isoformat(), "weekday": d})
             weeks.append({"contributionDays": days})
         user_obj["contributionsCollection"] = {
             "totalCommitContributions": 505,
@@ -131,14 +132,11 @@ class BuildProfileTests(unittest.TestCase):
         self.assertEqual(len(gh.weeks), 53)
 
     def test_render_svgs_produce_strict_xml_without_unsafe_elements(self) -> None:
-        waka = bp.parse_waka_payload(self.seed_payload)
-        page = _sample_github_page(
-            repos=[
-                {"name": "WeChat-MCP", "stargazerCount": 313},
-                {"name": "repo<script>&test", "stargazerCount": 42},
-            ]
-        )
-        gh = bp.parse_github_pages([page], synced_date="2026-12-12")
+        # The language name is the one external string drawn into an SVG.
+        payload = copy.deepcopy(self.seed_payload)
+        payload["data"]["languages"].append({"name": "F<script>&", "total_seconds": 2000000.0})
+        waka = bp.parse_waka_payload(payload)
+        gh = bp.parse_github_pages([_sample_github_page()], synced_date="2026-12-12")
 
         with tempfile.TemporaryDirectory() as tmp:
             written = bp.build_all_svgs(Path(tmp), waka=waka, gh=gh)
@@ -153,7 +151,81 @@ class BuildProfileTests(unittest.TestCase):
                 self.assertNotIn("<script", raw.lower())
                 self.assertNotIn("foreignobject", raw.lower())
                 self.assertNotIn("@import", raw.lower())
+                self.assertNotIn("<a ", raw.lower())
                 self.assertIn("prefers-reduced-motion", raw)
+                # A symbol missing from the viewer's monospace font is drawn in a
+                # fallback font mid-line, so the figures stick to ASCII.
+                self.assertTrue(raw.isascii(), msg=name)
+            self.assertIn("F&lt;script&gt;&amp;", written["telemetry-dark.svg"].read_text(encoding="utf-8"))
+
+    def test_hero_comment_shows_wechat_mcp_stars_only_when_the_repo_has_some(self) -> None:
+        gh = bp.parse_github_pages([_sample_github_page()], synced_date="2026-12-12")
+        self.assertIn("// 313 stars", bp.render_hero_svg(gh, bp.DARK_THEME))
+
+        other = _sample_github_page(repos=[{"name": "dotfiles", "stargazerCount": 18}])
+        gh_without = bp.parse_github_pages([other], synced_date="2026-12-12")
+        self.assertNotIn("stars", bp.render_hero_svg(gh_without, bp.DARK_THEME))
+
+    def test_street_corners_visit_each_months_busiest_day_then_latest_day(self) -> None:
+        def week(*days: tuple[str, int, int]) -> tuple[bp.ContributionDay, ...]:
+            return tuple(bp.ContributionDay(date=date, count=count, weekday=weekday) for date, count, weekday in days)
+
+        november = (
+            week(("2026-11-15", 1, 0), ("2026-11-16", 2, 1)),
+            # November's busiest day is a Sunday: the walk passes below it, on row 1.
+            week(("2026-11-22", 9, 0), ("2026-11-23", 1, 1)),
+            # One week holds the end of November and the start of December.
+            week(("2026-11-29", 2, 0), ("2026-11-30", 3, 1), ("2026-12-01", 0, 2), ("2026-12-02", 7, 3)),
+        )
+        quiet_last_week = week(("2026-12-06", 4, 0), ("2026-12-07", 5, 1), ("2026-12-08", 0, 2))
+        self.assertEqual(bp._street_corners((*november, quiet_last_week)), [(1, 1), (2, 3), (3, 2)])
+
+        # December's busiest day now falls in the same week as the latest day:
+        # that week gets one stop, the latest day.
+        busy_last_week = week(("2026-12-06", 8, 0), ("2026-12-07", 5, 1), ("2026-12-08", 0, 2))
+        self.assertEqual(bp._street_corners((*november, busy_last_week)), [(1, 1), (3, 2)])
+
+    def test_walk_route_keeps_to_streets_and_ends_at_the_walker(self) -> None:
+        # The walk reaches the last week along the bottom street (November's
+        # busiest day is a Saturday) while December's busiest day sits higher up
+        # in that same week, above the latest day.
+        page = _sample_github_page()
+        busiest = {"2026-11-28": 60, "2026-12-07": 50}
+        for wk in page["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]:
+            for day in wk["contributionDays"]:
+                day["contributionCount"] = busiest.get(day["date"], day["contributionCount"])
+        waka = bp.parse_waka_payload(self.seed_payload)
+        gh = bp.parse_github_pages([page], synced_date="2026-12-12")
+        root = ET.fromstring(bp.render_telemetry_svg(waka, gh, bp.LIGHT_THEME))
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+
+        route = [
+            tuple(float(v) for v in point.split(","))
+            for point in root.find("svg:polyline", ns).get("points").split()
+        ]
+        blocks = [
+            tuple(float(rect.get(name)) for name in ("x", "y", "width", "height"))
+            for rect in root.findall("svg:rect", ns)
+            if rect.get("class") != "page"
+        ]
+        self.assertEqual(route[0][0], 0.0)
+        legs = list(zip(route, route[1:]))
+        for (x0, y0), (x1, y1) in legs:
+            self.assertTrue((x0 == x1) != (y0 == y1), msg=f"{(x0, y0)} -> {(x1, y1)} is not one straight street")
+            self.assertGreaterEqual(x1, x0)
+            # A street is the gap between blocks: the leg stays 1px clear of every block.
+            for bx, by, bw, bh in blocks:
+                touches_block = (
+                    bx - 1 < max(x0, x1) and min(x0, x1) < bx + bw + 1
+                    and by - 1 < max(y0, y1) and min(y0, y1) < by + bh + 1
+                )
+                self.assertFalse(touches_block, msg=f"{(x0, y0)} -> {(x1, y1)} leaves the street")
+        # Two vertical legs in a row would mean walking an avenue up and back down.
+        for (a, b), (c, d) in zip(legs, legs[1:]):
+            self.assertFalse(a[0] == b[0] and c[0] == d[0], msg=f"walk doubles back at {b}")
+
+        walker = root.find("svg:circle[@class='walker']", ns)
+        self.assertEqual((float(walker.get("cx")), float(walker.get("cy"))), route[-1])
 
     def test_github_query_strictly_requests_public_non_fork_repos(self) -> None:
         self.assertIn("privacy: PUBLIC", bp.GITHUB_QUERY)
