@@ -18,7 +18,7 @@ I'm **Banghao Chi**, an M.S. CS student at the [UIUC Siebel School of Computing 
 
 #### Research
 
-- [**Spreadsheet-RL**](https://spreadsheet-rl.github.io/) (ICLR '27 Poster, co-first author): multi-turn tool-use RL (`Spreadsheet Gym` + GRPO) for realistic Excel agents. [Paper](https://arxiv.org/abs/2605.22642) · [Code](https://github.com/Spreadsheet-RL/Spreadsheet-RL) · [Data](https://huggingface.co/datasets/Spreadsheet-RL/Spreadsheet-RL)
+- [**Spreadsheet-RL**](https://spreadsheet-rl.github.io/) (ICLR '27 Poster, co-first author): multi-turn tool-use RL (`Spreadsheet Gym` + GRPO) for realistic Excel agents. [Paper](https://arxiv.org/abs/2605.22642) · [OpenReview](https://openreview.net/forum?id=XXce8BsDpV) · [Code](https://github.com/Spreadsheet-RL/Spreadsheet-RL) · [Data](https://huggingface.co/datasets/Spreadsheet-RL/Spreadsheet-RL)
 - [**LLMarking**](https://doi.org/10.1145/3698205.3729551) (ACM L@S '25, co-first author): adaptive LLM short-answer grading with dynamic key-point rubrics and vLLM serving. [Code](https://github.com/BiboyQG/LLMarking)
 - [**learn-verl**](https://github.com/BiboyQG/learn-verl): source-grounded guide to `verl` RL internals.
 - [**SPIN**](https://github.com/BiboyQG/SPIN): hierarchical web knowledge extraction.
